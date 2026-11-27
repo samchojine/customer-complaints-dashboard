@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>客诉设备统计 | 4月-11月</title>
+  <style>
+    :root {
+      --ink: #14213d;
+      --muted: #65708a;
+      --line: #e4e9f2;
+      --paper: #f5f7fb;
+      --panel: #ffffff;
+      --blue: #2563eb;
+      --blue-soft: #e9f0ff;
+      --teal: #0f9f9a;
+      --orange: #f08a3c;
+      --shadow: 0 12px 30px rgba(20, 33, 61, .07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 34px 24px 48px; }
+    .hero { display: flex; justify-content: space-between; gap: 24px; align-items: end; margin-bottom: 26px; }
+    .eyebrow { color: var(--blue); font-size: 13px; font-weight: 700; letter-spacing: .08em; margin-bottom: 8px; }
+    h1 { margin: 0; font-size: clamp(28px, 4vw, 46px); line-height: 1.12; letter-spacing: -.03em; }
+    .subtitle { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+    .period { white-space: nowrap; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: 14px; box-shadow: var(--shadow); }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); }
+    .stat-label { color: var(--muted); font-size: 13px; }
+    .stat-value { margin-top: 4px; font-size: 30px; font-weight: 750; letter-spacing: -.03em; }
+    .stat-note { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 18px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); min-width: 0; }
+    .panel-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+    .panel-note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .legend { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+    .chart-box { width: 100%; overflow: hidden; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    svg { display: block; width: 100%; height: auto; }
+    .bar-chart { min-height: 440px; }
+    .line-chart { min-height: 330px; }
+    .select-wrap { display: flex; align-items: center; gap: 8px; }
+    select { border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); padding: 7px 28px 7px 9px; font: inherit; font-size: 13px; }
+    .table-panel { margin-top: 18px; }
+    .actions { display: flex; gap: 8px; align-items: center; }
+    button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 9px; padding: 8px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+    button:hover { border-color: #9db8f5; color: var(--blue); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+    th, td { padding: 12px 11px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; background: #fbfcfe; }
+    td.total { color: var(--blue); font-weight: 750; }
+    tr:last-child td { border-bottom: 0; }
+    .footnote { margin-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .bar-chart { min-height: 380px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 24px 14px 34px; }
+      .hero { display: block; }
+      .period { display: inline-block; margin-top: 14px; }
+      .stats { grid-template-columns: 1fr; }
+      .panel { padding: 17px 13px; border-radius: 14px; }
+      .panel-head { display: block; }
+      .legend, .select-wrap { margin-top: 10px; }
+      .bar-chart { min-height: 330px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">CUSTOMER COMPLAINTS · DEVICE VIEW</div>
+        <h1>设备客诉总览</h1>
+        <p class="subtitle">按设备型号整理 2026 年 4 月至 11 月的客诉记录，支持查看月度变化。</p>
+      </div>
+      <div class="period">统计周期：2026.04 — 2026.11</div>
+    </header>
+
+    <section class="stats" aria-label="统计摘要">
+      <div class="stat"><div class="stat-label">客诉总数</div><div class="stat-value" id="totalCount">166</div><div class="stat-note">4–11 月合计</div></div>
+      <div class="stat"><div class="stat-label">统计分类</div><div class="stat-value" id="deviceCount">12</div><div class="stat-note">11 个设备型号 + 型号未提供</div></div>
+      <div class="stat"><div class="stat-label">客诉最多月份</div><div class="stat-value" id="peakMonth">6 月</div><div class="stat-note" id="peakNote">35 条客诉</div></div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div><h2>各设备客诉总数</h2><p class="panel-note">横向比较设备在统计周期内的客诉量</p></div>
+          <div class="legend"><span class="dot"></span>客诉数量</div>
+        </div>
+        <div id="barChart" class="chart-box bar-chart" role="img" aria-label="各设备客诉总数横向柱状图"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head">
+          <div><h2>月度趋势</h2><p class="panel-note">选择设备查看 4–11 月逐月变化</p></div>
+          <div class="select-wrap"><label for="deviceSelect" class="sr-only">选择设备</label><select id="deviceSelect"></select></div>
+        </div>
+        <div id="lineChart" class="chart-box line-chart" role="img" aria-label="设备月度客诉趋势折线图"></div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-head">
+        <div><h2>设备明细表</h2><p class="panel-note">总数按从高到低排列</p></div>
+        <div class="actions"><button id="downloadBtn" type="button">导出 CSV</button></div>
+      </div>
+      <div class="table-scroll"><table id="dataTable"><thead></thead><tbody></tbody></table></div>
+      <p class="footnote">口径说明：统计“原始客诉整理”页中日期为 2026 年 4 月 1 日至 11 月 30 日的记录，共 166 条；4 月无记录。P130B 归入 ITPP130B，P129B 归入 ITPP129B，941BP 归入 ITPP941BP；“/”“-”“Not yet provided”等归为“型号未提供”。</p>
+    </section>
+  </main>
+
+  <script>
+    const months = ['4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月'];
+    const data = [
+      { name: 'ITPP130B', values: [0, 10, 14, 17, 18, 9, 20, 7] },
+      { name: 'RW403B', values: [0, 5, 8, 4, 4, 0, 3, 1] },
+      { name: '型号未提供', values: [0, 1, 4, 5, 1, 2, 3, 2] },
+      { name: 'ITPP941BP', values: [0, 1, 2, 0, 2, 1, 0, 1] },
+      { name: 'RW411B', values: [0, 0, 1, 0, 2, 0, 0, 1] },
+      { name: 'RW402B', values: [0, 0, 4, 0, 0, 0, 0, 0] },
+      { name: 'FM226', values: [0, 0, 0, 0, 2, 0, 1, 0] },
+      { name: 'ITPP941B', values: [0, 0, 0, 1, 0, 1, 1, 0] },
+      { name: 'ITPP129B', values: [0, 1, 0, 0, 1, 1, 0, 0] },
+      { name: 'RW405B', values: [0, 0, 1, 1, 0, 0, 0, 0] },
+      { name: 'ST425', values: [0, 0, 0, 0, 0, 0, 1, 0] },
+      { name: '2063C', values: [0, 0, 1, 0, 0, 0, 0, 0] }
+    ].map(d => ({ ...d, total: d.values.reduce((a, b) => a + b, 0) }));
+    const totalsByMonth = months.map((_, i) => data.reduce((sum, d) => sum + d.values[i], 0));
+    const fmt = n => new Intl.NumberFormat('zh-CN').format(n);
+    document.getElementById('totalCount').textContent = fmt(totalsByMonth.reduce((a, b) => a + b, 0));
+    document.getElementById('deviceCount').textContent = data.length;
+    const peak = totalsByMonth.indexOf(Math.max(...totalsByMonth));
+    document.getElementById('peakMonth').textContent = months[peak];
+    document.getElementById('peakNote').textContent = `${fmt(totalsByMonth[peak])} 条客诉`;
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const svgEl = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); return el; };
+    const textEl = (x, y, text, attrs = {}) => { const el = svgEl('text', { x, y, ...attrs }); el.textContent = text; return el; };
+    function renderBars() {
+      const root = document.getElementById('barChart'); root.innerHTML = '';
+      const width = Math.max(320, root.clientWidth || 700), row = 30, top = 12, left = width < 430 ? 102 : 128, right = 42;
+      const height = top + data.length * row + 18, max = Math.max(...data.map(d => d.total));
+      const svg = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, role: 'presentation' });
+      [0, .25, .5, .75, 1].forEach(f => { const x = left + f * (width - left - right); svg.appendChild(svgEl('line', { x1: x, y1: top - 4, x2: x, y2: height - 13, stroke: '#e7ebf3', 'stroke-width': 1 })); svg.appendChild(textEl(x, height - 1, String(Math.round(max * f)), { fill: '#7b859b', 'font-size': 11, 'text-anchor': 'middle' })); });
+      data.forEach((d, i) => { const y = top + i * row + 4, barW = (width - left - right) * d.total / max; svg.appendChild(textEl(left - 11, y + 13, d.name, { fill: '#33415f', 'font-size': 12, 'text-anchor': 'end' })); svg.appendChild(svgEl('rect', { x: left, y, width: Math.max(2, barW), height: 16, rx: 5, fill: i === 0 ? '#2563eb' : '#8fb1f8' })); svg.appendChild(textEl(left + barW + 8, y + 13, String(d.total), { fill: '#14213d', 'font-size': 12, 'font-weight': 700 })); });
+      root.appendChild(svg);
+    }
+    function renderLine(name) {
+      const root = document.getElementById('lineChart'); root.innerHTML = '';
+      const item = name === '全部设备'
+        ? { name: '全部设备', values: totalsByMonth }
+        : (data.find(d => d.name === name) || data[0]);
+      const width = Math.max(320, root.clientWidth || 560), height = 330, left = 42, right = 20, top = 20, bottom = 42, chartW = width - left - right, chartH = height - top - bottom, max = Math.max(5, Math.ceil(Math.max(...item.values) / 5) * 5);
+      const svg = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, role: 'presentation' });
+      const yTicks = max / 5;
+      for (let i = 0; i <= 5; i++) { const y = top + chartH - (i / 5) * chartH; svg.appendChild(svgEl('line', { x1: left, y1: y, x2: width - right, y2: y, stroke: '#e7ebf3', 'stroke-width': 1 })); svg.appendChild(textEl(left - 10, y + 4, String(Math.round(i * yTicks)), { fill: '#7b859b', 'font-size': 11, 'text-anchor': 'end' })); }
+      const points = item.values.map((v, i) => [left + (i / (months.length - 1)) * chartW, top + chartH - (v / max) * chartH]);
+      months.forEach((m, i) => { const x = points[i][0]; svg.appendChild(textEl(x, height - 12, m, { fill: '#7b859b', 'font-size': 11, 'text-anchor': 'middle' })); });
+      const area = points.map(p => p.join(',')).join(' ') + ` ${points[points.length - 1][0]},${top + chartH} ${points[0][0]},${top + chartH}`;
+      svg.appendChild(svgEl('polygon', { points: area, fill: '#2563eb', opacity: .1 }));
+      svg.appendChild(svgEl('polyline', { points: points.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#2563eb', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      points.forEach((p, i) => { svg.appendChild(svgEl('circle', { cx: p[0], cy: p[1], r: 5, fill: '#fff', stroke: '#2563eb', 'stroke-width': 3 })); svg.appendChild(textEl(p[0], p[1] - 12, String(item.values[i]), { fill: '#14213d', 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle' })); });
+      root.appendChild(svg);
+    }
+    function renderTable() {
+      const head = document.querySelector('#dataTable thead'); const body = document.querySelector('#dataTable tbody');
+      head.innerHTML = `<tr><th>设备型号</th>${months.map(m => `<th>${m}</th>`).join('')}<th>总数</th></tr>`;
+      body.innerHTML = data.map(d => `<tr><td>${d.name}</td>${d.values.map(v => `<td>${v}</td>`).join('')}<td class="total">${d.total}</td></tr>`).join('') + `<tr><td><strong>合计</strong></td>${totalsByMonth.map(v => `<td><strong>${v}</strong></td>`).join('')}<td class="total"><strong>${totalsByMonth.reduce((a,b)=>a+b,0)}</strong></td></tr>`;
+    }
+    const select = document.getElementById('deviceSelect'); ['全部设备', ...data.map(d => d.name)].forEach(name => { const o = document.createElement('option'); o.value = name; o.textContent = name; select.appendChild(o); }); select.value = '全部设备'; select.addEventListener('change', () => renderLine(select.value));
+    document.getElementById('downloadBtn').addEventListener('click', () => { const rows = [['设备型号', ...months, '总数'], ...data.map(d => [d.name, ...d.values, d.total]), ['合计', ...totalsByMonth, totalsByMonth.reduce((a,b)=>a+b,0)]]; const csv = '\ufeff' + rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(',')).join('\n'); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '设备客诉统计_2026年4月-11月.csv'; a.click(); URL.revokeObjectURL(a.href); });
+    renderTable(); renderBars(); renderLine(select.value); window.addEventListener('resize', () => { renderBars(); renderLine(select.value); });
+  </script>
+</body>
+</html>
