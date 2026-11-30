@@ -29,6 +29,12 @@
     .hero { display: flex; justify-content: space-between; gap: 24px; align-items: end; margin-bottom: 26px; }
     .eyebrow { color: var(--blue); font-size: 13px; font-weight: 700; letter-spacing: .08em; margin-bottom: 8px; }
     h1 { margin: 0; font-size: clamp(28px, 4vw, 46px); line-height: 1.12; letter-spacing: -.03em; }
+    .title-row { position: relative; display: flex; align-items: center; min-height: 54px; }
+    .mode-reveal { align-self: stretch; flex: 1; min-width: 120px; }
+    .mode-switch { display: none; gap: 6px; margin-left: 18px; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+    .mode-switch.is-visible { display: flex; }
+    .mode-switch button { border: 0; padding: 7px 11px; background: transparent; color: var(--muted); }
+    .mode-switch button.is-active { background: var(--ink); color: #fff; }
     .subtitle { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
     .period { white-space: nowrap; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: 14px; box-shadow: var(--shadow); }
     .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
@@ -62,6 +68,46 @@
     td.total { color: var(--blue); font-weight: 750; }
     tr:last-child td { border-bottom: 0; }
     .footnote { margin-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .clickable { color: var(--blue); font-weight: 750; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; border: 0; border-radius: 0; background: transparent; padding: 0; }
+    .clickable:hover, .clickable:focus-visible { text-decoration-color: currentColor; }
+    .drill-modal { position: fixed; inset: 0; z-index: 20; display: none; background: rgba(20, 33, 61, .42); padding: 22px; }
+    .drill-modal.is-open { display: flex; align-items: center; justify-content: center; }
+    .drill-dialog { width: min(920px, 100%); max-height: min(860px, calc(100vh - 44px)); overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 70px rgba(20, 33, 61, .22); display: flex; flex-direction: column; }
+    .drill-head { display: flex; align-items: start; justify-content: space-between; gap: 18px; padding: 20px 22px 16px; border-bottom: 1px solid var(--line); }
+    .drill-head h2 { margin: 0; }
+    .drill-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .close-btn { width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 20px; line-height: 1; }
+    .case-list { overflow: auto; padding: 8px 22px 20px; }
+    .case-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 84px; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .case-row:hover { background: var(--blue-soft); margin: 0 -10px; padding-left: 10px; padding-right: 10px; }
+    .case-date { color: var(--muted); font-size: 12px; }
+    .case-title { min-width: 0; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .case-model { color: var(--muted); font-size: 12px; text-align: right; }
+    .detail-view { overflow: auto; padding: 0 22px 24px; }
+    .detail-back { margin: 15px 0 4px; }
+    .detail-title { margin: 10px 0 3px; font-size: 23px; line-height: 1.25; }
+    .detail-meta-line { color: var(--muted); font-size: 12px; }
+    .detail-section { margin-top: 22px; }
+    .detail-section h3 { margin: 0 0 8px; font-size: 14px; }
+    .detail-copy { margin: 0; white-space: pre-wrap; color: #33415f; font-size: 14px; line-height: 1.75; }
+    .detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .detail-fact { background: #f7f9fd; border-radius: 10px; padding: 10px 11px; min-width: 0; }
+    .detail-fact-label { color: var(--muted); font-size: 11px; }
+    .detail-fact-value { margin-top: 3px; font-size: 13px; overflow-wrap: anywhere; }
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .image-grid button { padding: 0; overflow: hidden; height: 150px; background: #f2f5fa; }
+    .image-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .empty-note { color: var(--muted); font-size: 13px; padding: 24px 0; }
+    @media (max-width: 620px) {
+      .drill-modal { padding: 0; }
+      .drill-modal.is-open { align-items: stretch; }
+      .drill-dialog { max-height: 100vh; border-radius: 0; border-left: 0; border-right: 0; }
+      .drill-head, .case-list, .detail-view { padding-left: 16px; padding-right: 16px; }
+      .case-row { grid-template-columns: 78px minmax(0, 1fr); gap: 10px; }
+      .case-model { display: none; }
+      .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-title { font-size: 20px; }
+    }
     @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
       .bar-chart { min-height: 380px; }
@@ -69,6 +115,9 @@
     @media (max-width: 620px) {
       .wrap { padding: 24px 14px 34px; }
       .hero { display: block; }
+      .title-row { align-items: end; }
+      .mode-reveal { min-width: 24px; }
+      .mode-switch { position: absolute; top: calc(100% + 8px); right: 0; z-index: 5; margin-left: 0; }
       .period { display: inline-block; margin-top: 14px; }
       .stats { grid-template-columns: 1fr; }
       .panel { padding: 17px 13px; border-radius: 14px; }
@@ -83,7 +132,14 @@
     <header class="hero">
       <div>
         <div class="eyebrow">CUSTOMER COMPLAINTS · DEVICE VIEW</div>
-        <h1>设备客诉总览</h1>
+        <div class="title-row">
+          <h1>设备客诉总览</h1>
+          <div id="modeReveal" class="mode-reveal" aria-hidden="true"></div>
+          <div id="modeSwitch" class="mode-switch" aria-label="数据范围">
+            <button type="button" data-mode="all" class="is-active">全部设备</button>
+            <button type="button" data-mode="factory146">146厂家</button>
+          </div>
+        </div>
         <p class="subtitle">按设备型号整理 2026 年 4 月至 11 月的客诉记录，支持查看月度变化。</p>
       </div>
       <div class="period">统计周期：2026.04 — 2026.11</div>
@@ -122,9 +178,21 @@
     </section>
   </main>
 
+  <div id="drillModal" class="drill-modal" role="dialog" aria-modal="true" aria-labelledby="drillTitle">
+    <div class="drill-dialog">
+      <div class="drill-head">
+        <div><h2 id="drillTitle">客诉明细</h2><p id="drillSubtitle"></p></div>
+        <button class="close-btn" id="closeDrill" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="caseList" class="case-list"></div>
+      <div id="detailView" class="detail-view" hidden></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
   <script>
     const months = ['4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月'];
-    const data = [
+    const allData = [
       { name: 'ITPP130B', values: [0, 10, 14, 17, 18, 9, 20, 7] },
       { name: 'RW403B', values: [0, 5, 8, 4, 4, 0, 3, 1] },
       { name: '型号未提供', values: [0, 1, 4, 5, 1, 2, 3, 2] },
@@ -138,13 +206,18 @@
       { name: 'ST425', values: [0, 0, 0, 0, 0, 0, 1, 0] },
       { name: '2063C', values: [0, 0, 1, 0, 0, 0, 0, 0] }
     ].map(d => ({ ...d, total: d.values.reduce((a, b) => a + b, 0) }));
-    const totalsByMonth = months.map((_, i) => data.reduce((sum, d) => sum + d.values[i], 0));
+    const factory146Models = new Set(['ITPP130B', 'ITPP941BP', 'ITPP941B', 'RW411B']);
+    let activeMode = 'all';
+    let data = allData;
+    let totalsByMonth = months.map((_, i) => data.reduce((sum, d) => sum + d.values[i], 0));
     const fmt = n => new Intl.NumberFormat('zh-CN').format(n);
-    document.getElementById('totalCount').textContent = fmt(totalsByMonth.reduce((a, b) => a + b, 0));
-    document.getElementById('deviceCount').textContent = data.length;
-    const peak = totalsByMonth.indexOf(Math.max(...totalsByMonth));
-    document.getElementById('peakMonth').textContent = months[peak];
-    document.getElementById('peakNote').textContent = `${fmt(totalsByMonth[peak])} 条客诉`;
+    function updateSummary() {
+      document.getElementById('totalCount').textContent = fmt(totalsByMonth.reduce((a, b) => a + b, 0));
+      document.getElementById('deviceCount').textContent = data.length;
+      const peak = totalsByMonth.indexOf(Math.max(...totalsByMonth));
+      document.getElementById('peakMonth').textContent = months[peak];
+      document.getElementById('peakNote').textContent = `${fmt(totalsByMonth[peak])} 条客诉`;
+    }
 
     const NS = 'http://www.w3.org/2000/svg';
     const svgEl = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); return el; };
@@ -178,11 +251,77 @@
     function renderTable() {
       const head = document.querySelector('#dataTable thead'); const body = document.querySelector('#dataTable tbody');
       head.innerHTML = `<tr><th>设备型号</th>${months.map(m => `<th>${m}</th>`).join('')}<th>总数</th></tr>`;
-      body.innerHTML = data.map(d => `<tr><td>${d.name}</td>${d.values.map(v => `<td>${v}</td>`).join('')}<td class="total">${d.total}</td></tr>`).join('') + `<tr><td><strong>合计</strong></td>${totalsByMonth.map(v => `<td><strong>${v}</strong></td>`).join('')}<td class="total"><strong>${totalsByMonth.reduce((a,b)=>a+b,0)}</strong></td></tr>`;
+      const link = (value, model, month) => value
+        ? `<button class="clickable" type="button" data-model="${escapeAttr(model)}" data-month="${month || ''}">${value}</button>`
+        : '0';
+      body.innerHTML = data.map(d => `<tr><td>${escapeHtml(d.name)}</td>${d.values.map((v, i) => `<td>${link(v, d.name, i + 4)}</td>`).join('')}<td class="total">${link(d.total, d.name, '')}</td></tr>`).join('') + `<tr><td><strong>合计</strong></td>${totalsByMonth.map((v, i) => `<td><strong>${link(v, '', i + 4)}</strong></td>`).join('')}<td class="total"><strong>${link(totalsByMonth.reduce((a,b)=>a+b,0), '', '')}</strong></td></tr>`;
     }
-    const select = document.getElementById('deviceSelect'); ['全部设备', ...data.map(d => d.name)].forEach(name => { const o = document.createElement('option'); o.value = name; o.textContent = name; select.appendChild(o); }); select.value = '全部设备'; select.addEventListener('change', () => renderLine(select.value));
+    const records = Array.isArray(window.COMPLAINT_RECORDS) ? window.COMPLAINT_RECORDS : [];
+    const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
+    const escapeAttr = escapeHtml;
+    const modal = document.getElementById('drillModal');
+    const caseList = document.getElementById('caseList');
+    const detailView = document.getElementById('detailView');
+    let activeCases = [];
+    const displayDate = value => value.replace(/-/g, '.');
+    const recordInActiveMode = item => activeMode === 'all' || factory146Models.has(item.model);
+    function openCases(model, month) {
+      activeCases = records.filter(item => recordInActiveMode(item) && (!model || item.model === model) && (!month || item.month === Number(month)));
+      const scopeName = model || (activeMode === 'factory146' ? '146厂家' : '全部设备');
+      const scope = [scopeName, month ? `${month}月` : '4–11月'].join(' · ');
+      document.getElementById('drillTitle').textContent = '客诉问题列表';
+      document.getElementById('drillSubtitle').textContent = `${scope} · 共 ${activeCases.length} 条`;
+      detailView.hidden = true; caseList.hidden = false;
+      caseList.innerHTML = activeCases.length ? activeCases.map(item => `<div class="case-row" role="button" data-id="${item.id}" tabindex="0"><div class="case-date">${displayDate(item.date)}</div><div class="case-title">${escapeHtml(item.title)}</div><div class="case-model">${escapeHtml(item.model)}</div></div>`).join('') : '<div class="empty-note">该筛选条件下暂无记录。</div>';
+      modal.classList.add('is-open'); document.body.style.overflow = 'hidden'; document.getElementById('closeDrill').focus();
+    }
+    function showDetail(id) {
+      const item = records.find(record => record.id === Number(id)); if (!item) return;
+      document.getElementById('drillTitle').textContent = '问题详情';
+      document.getElementById('drillSubtitle').textContent = `${displayDate(item.date)} · ${item.model}`;
+      caseList.hidden = true; detailView.hidden = false;
+      const fact = (label, value) => `<div class="detail-fact"><div class="detail-fact-label">${label}</div><div class="detail-fact-value">${escapeHtml(value)}</div></div>`;
+      detailView.innerHTML = `
+        <button class="detail-back" id="backToList" type="button">← 返回问题列表</button>
+        <h3 class="detail-title">${escapeHtml(item.title)}</h3>
+        <div class="detail-meta-line">${displayDate(item.date)} · ${escapeHtml(item.model)} · 来源：${escapeHtml(item.source)}</div>
+        <section class="detail-section"><h3>问题描述</h3><p class="detail-copy">${escapeHtml(item.complaint)}</p></section>
+        <section class="detail-section"><h3>设备与版本信息</h3><div class="detail-grid">${fact('App 版本', item.metadata.appVersion)}${fact('手机型号', item.metadata.phoneModel)}${fact('手机系统', item.metadata.osVersion)}${fact('固件版本', item.metadata.firmware)}${fact('问题分类', item.category)}${fact('设备原始信息', item.deviceInfo)}</div></section>
+        <section class="detail-section"><h3>处理回复 / 问题进展</h3><p class="detail-copy">${escapeHtml(item.progress)}</p></section>
+        <section class="detail-section"><h3>回访记录</h3><p class="detail-copy">${escapeHtml(item.followup)}</p></section>
+        <section class="detail-section"><h3>图片附件（${item.images.length}）</h3>${item.images.length ? `<div class="image-grid">${item.images.map((src, i) => `<button type="button" data-image="${escapeAttr(src)}" aria-label="查看附件图片 ${i + 1}"><img src="${escapeAttr(src)}" alt="客诉附件 ${i + 1}" loading="lazy"></button>`).join('')}</div>` : '<div class="empty-note">该记录没有图片附件。</div>'}</section>`;
+      document.getElementById('backToList').addEventListener('click', () => {
+        detailView.hidden = true; caseList.hidden = false; document.getElementById('drillTitle').textContent = '客诉问题列表';
+      });
+      detailView.querySelectorAll('[data-image]').forEach(button => button.addEventListener('click', () => window.open(button.dataset.image, '_blank', 'noopener')));
+      detailView.scrollTop = 0;
+    }
+    function closeModal() { modal.classList.remove('is-open'); document.body.style.overflow = ''; }
+    document.getElementById('dataTable').addEventListener('click', event => { const button = event.target.closest('[data-model]'); if (button) openCases(button.dataset.model, button.dataset.month); });
+    caseList.addEventListener('click', event => { const row = event.target.closest('[data-id]'); if (row) showDetail(row.dataset.id); });
+    caseList.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-id]')) { event.preventDefault(); showDetail(event.target.dataset.id); } });
+    document.getElementById('closeDrill').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+    const select = document.getElementById('deviceSelect');
+    function renderSelect() {
+      select.innerHTML = '';
+      ['全部设备', ...data.map(d => d.name)].forEach(name => { const o = document.createElement('option'); o.value = name; o.textContent = name; select.appendChild(o); });
+      select.value = '全部设备';
+    }
+    function applyMode(mode) {
+      activeMode = mode;
+      data = mode === 'factory146' ? allData.filter(item => factory146Models.has(item.name)) : allData;
+      totalsByMonth = months.map((_, i) => data.reduce((sum, item) => sum + item.values[i], 0));
+      document.querySelectorAll('#modeSwitch button').forEach(button => button.classList.toggle('is-active', button.dataset.mode === mode));
+      document.querySelector('.stat:nth-child(2) .stat-note').textContent = mode === 'factory146' ? 'ITPP130B、941BP、941B、RW411B' : '11 个设备型号 + 型号未提供';
+      updateSummary(); renderSelect(); renderTable(); renderBars(); renderLine('全部设备');
+    }
+    document.getElementById('modeReveal').addEventListener('dblclick', () => document.getElementById('modeSwitch').classList.toggle('is-visible'));
+    document.getElementById('modeSwitch').addEventListener('click', event => { const button = event.target.closest('[data-mode]'); if (button) applyMode(button.dataset.mode); });
+    select.addEventListener('change', () => renderLine(select.value));
     document.getElementById('downloadBtn').addEventListener('click', () => { const rows = [['设备型号', ...months, '总数'], ...data.map(d => [d.name, ...d.values, d.total]), ['合计', ...totalsByMonth, totalsByMonth.reduce((a,b)=>a+b,0)]]; const csv = '\ufeff' + rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(',')).join('\n'); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '设备客诉统计_2026年4月-11月.csv'; a.click(); URL.revokeObjectURL(a.href); });
-    renderTable(); renderBars(); renderLine(select.value); window.addEventListener('resize', () => { renderBars(); renderLine(select.value); });
+    applyMode('all'); window.addEventListener('resize', () => { renderBars(); renderLine(select.value); });
   </script>
 </body>
 </html>

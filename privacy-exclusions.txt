@@ -1,0 +1,16 @@
+# OCR scan detected contact details or serial-number content in these images.
+image3.webp
+image28.webp
+image45.webp
+image60.webp
+image79.webp
+image98.webp
+image103.webp
+image105.webp
+image112.webp
+image114.webp
+image115.webp
+image126.webp
+image127.webp
+image136.webp
+image142.webp
